@@ -46,6 +46,13 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 label{display:block;flex:1;min-width:0;font-weight:600;font-size:14px}
 #templates{flex:0 0 100%}
 #sentence{white-space:normal;height:auto;min-height:44px;padding-block:9px}
+#actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+#actions button{padding:7px}
+#actions #toggle{background:#edf2ff}
+#hiddenBar{border-top:1px solid var(--line);padding:10px 0 14px}
+#hiddenBar button{padding:4px 0}
+#hiddenBar small{display:block}
+#custom:focus{outline:2px solid #94acf6;outline-offset:2px;border-radius:6px}
 small{font-size:13px;font-weight:400;color:var(--muted)}
 select,input{width:100%;margin-top:7px;background:#f8faff;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:44px;font-weight:400;font-size:15px}
 .note{font-size:14px;margin:8px auto;max-width:780px}
@@ -56,6 +63,7 @@ li{margin:12px 0}
 dialog button{margin-top:20px}
 [hidden]{display:none!important}
 @media(max-width:760px){
+#outHead{flex-wrap:wrap;padding:10px 0;gap:4px}
 .grid{grid-template-columns:1fr;gap:28px}
 .settings{flex-direction:column;gap:14px;padding:16px}
 article{padding:0 16px}
@@ -89,9 +97,11 @@ h2{font-size:15px;gap:6px}
 <footer><span id="count"></span><button class="link" id="paste"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H5v16h14V5h-3M9 12h6m-6 4h4"/></svg>Dán</button></footer>
 </article>
 <article>
-<div class="row"><h2><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12q9 4 18 0m-9 1v3"/></svg><span id="right">Tin công việc</span></h2><button class="link" id="shuffle"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-3l2 2m0-5v5h-5M20 14A8 8 0 0 1 6 17l-2-2m0 5v-5h5"/></svg>Đổi câu</button></div>
+<div class="row" id="outHead"><h2><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12q9 4 18 0m-9 1v3"/></svg><span id="right">Tin công việc</span></h2><div id="actions"><button class="link" id="toggle">Dùng mẫu</button><button class="link" id="shuffle">Đổi câu</button></div></div>
+<textarea id="custom" aria-labelledby="right" spellcheck="false" placeholder="Tự gõ câu công việc ở đây, ví dụ: Bạn gửi mình bản mới với nha."></textarea>
 <textarea id="result" aria-labelledby="right" readonly spellcheck="false"></textarea>
 <footer><span id="total"></span><button class="primary" id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span id="copyText">Sao chép</span></button></footer>
+<div id="hiddenBar"><button class="link" id="copyHidden" disabled>Chỉ sao chép phần ẩn</button><small>Dán một lần vào giữa câu đang soạn trong ứng dụng chat. Không cần nhập câu công việc ở đây.</small></div>
 </article>
 <button id="swap" title="Đảo chiều với kết quả hiện tại" aria-label="Đảo chiều" disabled><svg viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg></button>
 </div>
@@ -106,9 +116,9 @@ h2{font-size:15px;gap:6px}
 <p class="note">Một số ứng dụng có thể xóa ký tự vô hình. Hãy gửi thử một câu ngắn trước.</p>
 </main>
 <dialog id="guide"><h2>Cách dùng Tin Kín</h2>
-<ol><li>Chọn <b>Giấu tin</b> và nhập lời nhắn. Với <b>Văn phòng</b>, bạn có thể lọc theo loại câu. Chọn trực tiếp một câu mẫu hoặc bấm <b>Đổi câu</b> để xem câu khác.</li>
+<ol><li>Chọn <b>Giấu tin</b> và nhập lời nhắn riêng. Tự viết câu công việc hoặc chọn <b>Dùng mẫu</b>.</li>
 <li>Để giữ bí mật, nhập mật khẩu dài, khó đoán và chia sẻ riêng với người nhận.</li>
-<li>Bấm <b>Sao chép</b> rồi gửi nguyên văn. Gõ lại hoặc chụp màn hình sẽ mất dữ liệu.</li>
+<li>Bấm <b>Chép cả câu</b> rồi gửi nguyên văn. Nếu đã soạn câu trong ứng dụng chat, bấm <b>Chỉ sao chép phần ẩn</b> và dán một lần giữa hai từ trong câu đó. Bạn sẽ không thấy chữ mới sau khi dán. Gõ lại hoặc chụp màn hình sẽ mất dữ liệu.</li>
 <li>Người nhận mở cùng file này, chọn <b>Đọc tin</b>, dán toàn bộ câu và nhập mật khẩu nếu có.</li></ol>
 <p>Hai ô chuyển đổi tự động. Nút mũi tên dùng kết quả để thử chiều ngược lại. Nội dung chỉ được xử lý trong trình duyệt. Nút Xóa xóa cả mật khẩu trên trang, nhưng dữ liệu đã sao chép vẫn có thể còn trong bộ nhớ tạm.</p>
 <button class="primary" id="close">Đã hiểu</button></dialog>
@@ -136,11 +146,17 @@ async function hide(text,cover,password=''){
   }else packet=join(header,await checksum(data),data);
   let hidden='';
   for(const b of packet) hidden+=abc[b>>6]+abc[b>>4&3]+abc[b>>2&3]+abc[b&3];
+  return combine(cover,hidden);
+}
+function combine(cover,hidden){
   const pos=cover.lastIndexOf(' ')+1;
   return cover.slice(0,pos)+hidden+cover.slice(pos);
 }
 async function reveal(stego,password=''){
-  const seq=stego.match(/[\u200b\u200c\u200d\u2060]/g)||[];
+  // Ignore isolated joiners in surrounding text, e.g. family emoji.
+  const runs=stego.match(/[\u200b\u200c\u200d\u2060]{16,}/g)||[];
+  if(runs.length>1) error('Có nhiều phần ẩn. Hãy dán từng tin riêng.');
+  const seq=Array.from(runs[0]||'');
   const damaged='Tin bị thiếu hoặc thay đổi ký tự vô hình. Hãy sao chép lại nguyên câu.';
   if(!seq.length) error('Không tìm thấy ký tự vô hình trong tin này.');
   if(seq.length%4||seq.length>65728) error(damaged);
@@ -332,11 +348,20 @@ const kind=$('kind'),sentence=$('sentence');
 for(const name of Object.keys(office)) kind.add(new Option(name,name));
 // Keep the original general office messages in the unfiltered list.
 covers['Văn phòng'].push(...Object.values(office).flat());
-let reading=false,cover='',revision=0,timer;
+let reading=false,manual=true,cover='',revision=0,timer,hiddenText='';
+const custom=$('custom');
+function layout(){
+  $('actions').hidden=$('hiddenBar').hidden=reading;
+  $('category').hidden=$('templates').hidden=$('shuffle').hidden=reading||manual;
+  $('kindLabel').hidden=reading||manual||styleSelect.value!=='Văn phòng';
+  $('toggle').textContent=manual?'Dùng mẫu':'Tự viết';
+  custom.hidden=reading||!manual;
+  result.hidden=!custom.hidden;
+}
 let remaining=[];
 function loadTemplates(){
   const isOffice=styleSelect.value==='Văn phòng';
-  $('kindLabel').hidden=!isOffice;
+  layout();
   const list=isOffice&&kind.value?office[kind.value]:covers[styleSelect.value];
   sentence.replaceChildren(...list.map(text=>new Option(text,text)));
   $('available').textContent=`· ${list.length} câu`;
@@ -355,8 +380,10 @@ function update(){
   const id=++revision,text=source.value,password=pass.value;
   clearTimeout(timer);
   result.value='';
-  $('swap').disabled=$('copy').disabled=true;
-  $('copyText').textContent='Sao chép';
+  hiddenText='';
+  $('swap').disabled=$('copy').disabled=$('copyHidden').disabled=true;
+  $('copyText').textContent=reading?'Sao chép':'Chép cả câu';
+  $('copyHidden').textContent='Chỉ sao chép phần ẩn';
   $('count').textContent=Array.from(text).length+' ký tự';
   $('total').textContent='Chưa có tin';
   $('notice').textContent='';
@@ -367,10 +394,16 @@ function update(){
   timer=setTimeout(async()=>{
     try{
       if(!crypto.subtle) error('Cần mở file trực tiếp bằng trình duyệt mới hoặc dùng HTTPS.');
-      const out=await (reading?reveal(text,password):hide(text,cover,password));
+      const out=await (reading?reveal(text,password):hide(text,'',password));
       if(id!==revision)return;
+      if(!reading){
+        hiddenText=out;
+        $('copyHidden').disabled=false;
+        renderCover();
+        return;
+      }
       result.value=out;
-      $('total').textContent=Array.from(out).length+' ký tự'+(reading?'':' cả phần ẩn');
+      $('total').textContent=Array.from(out).length+' ký tự';
       $('swap').disabled=$('copy').disabled=false;
     }catch(e){
       if(id!==revision)return;
@@ -379,6 +412,24 @@ function update(){
     }
   },password?280:80);
 }
+function renderCover(){
+  if(!hiddenText)return;
+  const visible=manual?custom.value:cover;
+  const duplicate=/[\u200b\u200c\u200d\u2060]{16,}/.test(visible);
+  const valid=!duplicate&&visible.replace(/[\u200b\u200c\u200d\u2060]/g,'').trim().length>0;
+  result.value=valid?combine(visible,hiddenText):'';
+  $('notice').textContent=duplicate?'Câu công việc đã có phần ẩn. Hãy dùng câu mới.':'';
+  $('copyText').textContent='Chép cả câu';
+  $('copy').disabled=$('swap').disabled=!valid;
+  $('total').textContent=valid?Array.from(result.value).length+' ký tự cả phần ẩn':hiddenText.length+' ký tự ẩn';
+}
+custom.oninput=renderCover;
+$('toggle').onclick=()=>{
+  manual=!manual;
+  layout();
+  renderCover();
+  if(manual)custom.focus();
+};
 function mode(next,value=''){
   if(next===reading)return;
   reading=next;
@@ -386,8 +437,7 @@ function mode(next,value=''){
   $('decode').setAttribute('aria-pressed',next);
   $('left').textContent=next?'Tin công việc':'Lời nhắn riêng';
   $('right').textContent=next?'Lời nhắn riêng':'Tin công việc';
-  $('category').hidden=$('shuffle').hidden=$('templates').hidden=next;
-  $('kindLabel').hidden=next||styleSelect.value!=='Văn phòng';
+  layout();
   source.placeholder=next?'Dán nguyên tin công việc vào đây…':'Ví dụ: Tối nay đi ăn không ông?';
   source.value=value;
   update();
@@ -396,7 +446,7 @@ function mode(next,value=''){
 $('swap').onclick=()=>mode(!reading,result.value);
 $('encode').onclick=()=>mode(false,result.value);
 $('decode').onclick=()=>mode(true,result.value);
-$('clear').onclick=()=>{source.value=pass.value='';update();source.focus()};
+$('clear').onclick=()=>{source.value=pass.value=custom.value='';update();source.focus()};
 $('help').onclick=()=>$('guide').showModal();
 $('close').onclick=()=>$('guide').close();
 $('shuffle').onclick=pick;
@@ -414,16 +464,31 @@ $('paste').onclick=async()=>{
     if(id===revision){source.value=value;update()}
   }catch{source.focus();$('notice').textContent='Hãy dán trực tiếp vào ô nhập bằng Ctrl+V hoặc nhấn giữ và chọn Dán.'}
 };
-$('copy').onclick=async()=>{
+async function copyText(onlyHidden){
   const id=revision;
-  try{await navigator.clipboard.writeText(result.value)}
+  const value=onlyHidden?hiddenText:result.value;
+  if(!value)return;
+  try{await navigator.clipboard.writeText(value)}
   catch{
     if(id!==revision)return;
-    result.select();
-    if(!document.execCommand('copy')){$('notice').textContent='Hãy sao chép vùng đã chọn bằng Ctrl+C.';return}
+    const field=document.createElement('textarea');
+    field.value=value;
+    field.style.cssText='position:fixed;top:0;left:-9999px';
+    document.body.append(field);
+    field.select();
+    try{
+      if(!document.execCommand('copy'))throw new Error();
+    }catch{
+      $('notice').textContent='Không sao chép được. Hãy cấp quyền bộ nhớ tạm cho trình duyệt.';
+      return;
+    }finally{field.remove()}
   }
-  if(id===revision)$('copyText').textContent='Đã sao chép';
-};
+  if(id!==revision||value!==(onlyHidden?hiddenText:result.value))return;
+  $('copyHidden').textContent=onlyHidden?'Đã chép phần ẩn':'Chỉ sao chép phần ẩn';
+  $('copyText').textContent=onlyHidden?'Chép cả câu':'Đã sao chép';
+}
+$('copy').onclick=()=>copyText(false);
+$('copyHidden').onclick=()=>copyText(true);
 loadTemplates();
 </script>
 </html>
